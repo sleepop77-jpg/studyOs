@@ -45,12 +45,13 @@ const val DRAGON = "item_dragon_aura"
 const val KATANA = "item_neon_katana"
 const val COSMIC = "item_cosmic_scholar"
 const val QUIET_ORB = "item_quiet_orb"
+const val SANTA_CAP = "item_santa_cap"
 
 val MASCOT_SET = setOf(
 HALO, NINJA, PARTY,
 CYBERPUNK, NIGHT_OWL, GOLDEN_DESK,
 ASTRAL, DRAGON, KATANA,
-NEON_RING, ORBIT, COSMIC, QUIET_ORB
+NEON_RING, ORBIT, COSMIC, QUIET_ORB, SANTA_CAP
 )
 }
 
@@ -68,6 +69,7 @@ AnimatedSkins.GOLDEN_DESK -> drawGoldenDesk(cx, cy, w, h)
 AnimatedSkins.ASTRAL -> drawAstralCrown(headCenter, w, h, phase)
 AnimatedSkins.DRAGON -> drawDragonAura(headCenter, w, h, phase)
 AnimatedSkins.KATANA -> drawNeonKatana(cx, cy, w, h)
+AnimatedSkins.SANTA_CAP -> drawSantaCap(headCenter, w, h, phase)
 }
 }
 
