@@ -27,6 +27,9 @@ fun homeBrush(): Brush {
     val theme by Store.equippedTheme.collectAsState(initial = null)
 
     return when (theme) {
+        SNOW_THEME -> Brush.verticalGradient(
+            listOf(Color(0xFF050B1A), Color(0xFF12284A), Color(0xFF1E3A5F))
+        )
         "item_aurora_dream" -> Brush.verticalGradient(
             listOf(Color(0xFF010308), Color(0xFF041018), Color(0xFF010308))
         )
@@ -56,6 +59,11 @@ fun AnimatedBackground() {
     val theme by Store.equippedTheme.collectAsState(initial = null)
     val motionMode by VisualSettings.motionMode.collectAsState()
     val brightness by VisualSettings.effectBrightness.collectAsState()
+
+    if (theme == SNOW_THEME) {
+        SnowBackground(moving = motionMode != 2)
+        return
+    }
 
     val particleAccent = when (theme) {
         "item_aurora_dream" -> Color(0xFF40C4FF)
@@ -226,6 +234,7 @@ fun RedAura() {
     val brightness by VisualSettings.effectBrightness.collectAsState()
 
     val auraColor = when (theme) {
+        SNOW_THEME -> Color(0xFF9FD3FF)
         "item_aurora_dream" -> Color(0xFF26C6DA)
         "item_math_matrix" -> Color(0xFF43A047)
         "item_spanish_fiesta" -> Color(0xFFFFA726)

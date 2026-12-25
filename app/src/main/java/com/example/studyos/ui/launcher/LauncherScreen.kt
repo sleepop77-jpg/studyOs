@@ -1,5 +1,11 @@
 package com.example.studyos.ui.launcher
 
+import com.example.studyos.ui.common.snowCap
+import com.example.studyos.ui.common.snowTuft
+import com.example.studyos.ui.common.SnowPlay
+import com.example.studyos.ui.common.SNOW_THEME
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -61,6 +67,7 @@ import com.airbnb.lottie.compose.rememberLottieComposition
 
 @Composable
 fun LauncherScreen(nav: (String) -> Unit) {
+    val snowTheme by Store.equippedTheme.collectAsState()
     val context = LocalContext.current
     val fame by Economy.fame.collectAsState()
     val shame by Economy.shame.collectAsState()
@@ -120,8 +127,9 @@ fun LauncherScreen(nav: (String) -> Unit) {
 
             Card(
                 shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.06f)),
+                colors = CardDefaults.cardColors(containerColor = if (snowTheme == SNOW_THEME) Color(0xD1192452) else Color.White.copy(alpha = 0.06f)),
                 modifier = Modifier.fillMaxWidth().alpha(uiAlpha)
+                    .then(if (snowTheme == SNOW_THEME) Modifier.snowCap() else Modifier)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth().clickable(enabled = !editMode) { nav("pomodoro") }.padding(16.dp),
@@ -157,6 +165,8 @@ fun LauncherScreen(nav: (String) -> Unit) {
                     onEditModeChange = { editMode = it }
                 )
             }
+            // Keeps the snow area clear of the buttons above it
+            if (snowTheme == SNOW_THEME) Spacer(Modifier.height(110.dp))
         }
 
         Box(
@@ -165,19 +175,22 @@ fun LauncherScreen(nav: (String) -> Unit) {
                 .padding(bottom = 20.dp)
                 .alpha(uiAlpha)
         ) {
+            Column(Modifier.width(IntrinsicSize.Max)) {
+                if (snowTheme == SNOW_THEME && !editMode) SnowPlay(Modifier.fillMaxWidth().height(128.dp))
             Surface(
                 shape = RoundedCornerShape(28.dp),
-                color = Color(0xFF1A1A1A)
+                color = if (snowTheme == SNOW_THEME) Color(0xF2161D3A) else Color(0xFF1A1A1A)
             ) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(24.dp),
                     modifier = Modifier.padding(horizontal = 28.dp, vertical = 16.dp)
                 ) {
-                    DockIcon(SIcons.Timer, "Timer", enabled = !editMode) { nav("pomodoro") }
-                    DockIcon(SIcons.Lock, "Blocker", enabled = !editMode) { nav("lockdown") }
-                    DockIcon(SIcons.Star, "Stocks", enabled = !editMode) { nav("stocks") }
-                    DockIcon(SIcons.Bag, "Store", enabled = !editMode) { nav("store") }
+                    DockIcon(SIcons.Timer, "Timer", enabled = !editMode, tile = if (snowTheme == SNOW_THEME) Color(0xFF1F4256) else Color(0xFF2D2D2D), snow = if (snowTheme == SNOW_THEME) 0 else null) { nav("pomodoro") }
+                    DockIcon(SIcons.Lock, "Blocker", enabled = !editMode, tile = if (snowTheme == SNOW_THEME) Color(0xFF45264A) else Color(0xFF2D2D2D), snow = if (snowTheme == SNOW_THEME) 1 else null) { nav("lockdown") }
+                    DockIcon(SIcons.Star, "Stocks", enabled = !editMode, tile = if (snowTheme == SNOW_THEME) Color(0xFF4A3524) else Color(0xFF2D2D2D), snow = if (snowTheme == SNOW_THEME) 2 else null) { nav("stocks") }
+                    DockIcon(SIcons.Bag, "Store", enabled = !editMode, tile = if (snowTheme == SNOW_THEME) Color(0xFF1F4638) else Color(0xFF2D2D2D), snow = if (snowTheme == SNOW_THEME) 3 else null) { nav("store") }
                 }
+            }
             }
         }
     }
@@ -308,7 +321,7 @@ private fun MascotDoodleEditor(
 }
 
 @Composable
-private fun DockIcon(icon: ImageVector, label: String, enabled: Boolean = true, onClick: () -> Unit) {
+private fun DockIcon(icon: ImageVector, label: String, enabled: Boolean = true, tile: Color = Color(0xFF2D2D2D), snow: Int? = null, onClick: () -> Unit) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -325,8 +338,9 @@ private fun DockIcon(icon: ImageVector, label: String, enabled: Boolean = true, 
             modifier = Modifier
                 .size(64.dp)
                 .scale(scale)
+                .then(if (snow != null) Modifier.snowTuft(snow) else Modifier)
                 .clip(RoundedCornerShape(18.dp))
-                .background(Color(0xFF2D2D2D))
+                .background(tile)
                 .clickable(interactionSource = interactionSource, indication = null, enabled = enabled) { onClick() },
             contentAlignment = Alignment.Center
         ) {

@@ -552,12 +552,17 @@ drawExtraSkins(skinId, w / 2f, h / 2f, w, h, headCenter, phase)
 
 @Composable
 fun AnimatedThemePreview(themeId: String, size: Dp = 56.dp) {
+    if (themeId == "theme_snowfall") {
+        com.example.studyos.ui.common.SnowThumb(size)
+        return
+    }
     val transition = rememberInfiniteTransition(label = "theme_preview")
     val shift by transition.animateFloat(0f, 1f, infiniteRepeatable(tween(3000, easing = LinearEasing), RepeatMode.Reverse), label = "shift")
 
     Canvas(Modifier.size(size)) {
         val colors = when (themeId) {
             AnimatedSkins.AURORA -> listOf(lerp(Color(0xFF0B1026), Color(0xFF123B4A), shift), lerp(Color(0xFF1E6E5A), Color(0xFF3BA98B), shift), Color(0xFF0B1026))
+            "theme_snowfall" -> listOf(lerp(Color(0xFF12284A), Color(0xFF3D6A9C), shift), Color(0xFFDCE8FA))
             "item_math_matrix" -> listOf(Color(0xFF003000), Color(0xFF001500))
             "item_spanish_fiesta" -> listOf(Color(0xFFF5A623), Color(0xFFD9534F), Color(0xFF9C27B0))
             "theme_void_nexus" -> listOf(lerp(Color(0xFF120725), Color(0xFF35145C), shift), Color(0xFF05030B))
